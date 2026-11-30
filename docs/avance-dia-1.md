@@ -25,6 +25,7 @@ Dejar preparada la estructura del sistema, conectar el backend con MariaDB y des
 
 ### 3. Fidelización
 
+- Se pueden registrar clientes desde la interfaz y se asigna un identificador.
 - Se registra una visita por cliente y fecha.
 - No se permiten visitas duplicadas para el mismo cliente en el mismo día.
 - El domingo se excluye porque la cafetería permanece cerrada.
@@ -62,6 +63,7 @@ El panel principal incluye un cotizador para agregar productos, indicar cantidad
 - `GET /api/health`
 - `GET /api/db-health`
 - `POST /api/promotions/quote`
+- `POST /api/customers`
 - `POST /api/customers/:id/visits`
 - `GET /api/customers/:id/loyalty`
 

@@ -140,4 +140,51 @@ document.getElementById('promo-clear')?.addEventListener('click', () => {
   promoResult.textContent = 'El pedido fue limpiado.';
 });
 
+document.getElementById('customer-create-form')?.addEventListener('submit', async event => {
+  event.preventDefault();
+  const name = document.getElementById('new-customer-name').value.trim();
+  const message = document.getElementById('customer-message');
+  message.textContent = 'Registrando cliente...';
+
+  try {
+    const response = await fetch('/api/customers', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name })
+    });
+    const data = await response.json();
+    if (!response.ok || !data.success) throw new Error(data.message);
+
+    document.getElementById('promo-customer').value = data.customer.id;
+    document.getElementById('new-customer-name').value = '';
+    message.textContent = `Cliente creado. ID asignado: ${data.customer.id}`;
+  } catch (error) {
+    message.textContent = error.message || 'No fue posible crear el cliente.';
+  }
+});
+
+document.getElementById('promo-register-visit')?.addEventListener('click', async () => {
+  const customerId = Number(document.getElementById('promo-customer').value);
+  if (!Number.isInteger(customerId) || customerId < 1) {
+    promoResult.textContent = 'Primero registra un cliente o escribe un ID válido.';
+    return;
+  }
+
+  try {
+    const response = await fetch(`/api/customers/${customerId}/visits`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ date: localDate() })
+    });
+    const data = await response.json();
+    if (!response.ok || !data.success) throw new Error(data.message);
+
+    const loyaltyResponse = await fetch(`/api/customers/${customerId}/loyalty?date=${localDate()}`);
+    const loyalty = await loyaltyResponse.json();
+    promoResult.textContent = data.message + ' ' + (loyalty.message || '');
+  } catch (error) {
+    promoResult.textContent = error.message || 'No fue posible registrar la visita.';
+  }
+});
+
 renderPromoItems();

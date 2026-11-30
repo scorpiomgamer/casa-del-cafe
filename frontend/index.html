@@ -37,6 +37,11 @@
           <div class="panel-heading"><strong>Productos del pedido</strong><span id="promo-count" class="muted">0 productos</span></div>
           <ul id="promo-items" class="promo-items"><li class="muted">Todavía no hay productos agregados.</li></ul>
         </div>
+        <form id="customer-create-form" class="customer-tools">
+          <label>Registrar cliente<input id="new-customer-name" type="text" maxlength="120" placeholder="Nombre del cliente" required></label>
+          <button type="submit">Crear cliente</button>
+          <span id="customer-message" class="muted">El ID del nuevo cliente se cargará automáticamente.</span>
+        </form>
         <div class="promo-options">
           <label>Día de la semana<select id="promo-day"><option value="0">Domingo</option><option value="1">Lunes</option><option value="2">Martes</option><option value="3">Miércoles</option><option value="4">Jueves</option><option value="5">Viernes</option><option value="6">Sábado</option></select></label>
           <label>ID del cliente (opcional)<input id="promo-customer" type="number" min="1" placeholder="Ej. 12"></label>
@@ -44,7 +49,7 @@
           <label>Descuento empleado (%)<input id="promo-employee" type="number" min="0" max="100" value="0"></label>
           <label>Hora feliz (%)<input id="promo-happy" type="number" min="0" max="100" value="0"></label>
         </div>
-        <div class="promo-actions"><button type="button" id="promo-calculate">Calcular pedido</button><button type="button" class="secondary-button" id="promo-clear">Limpiar</button></div>
+        <div class="promo-actions"><button type="button" id="promo-calculate">Calcular pedido</button><button type="button" class="secondary-button" id="promo-register-visit">Registrar visita de hoy</button><button type="button" class="secondary-button" id="promo-clear">Limpiar</button></div>
         <div id="promo-result" class="promo-result" aria-live="polite">El resultado del pedido aparecerá aquí.</div>
       </section>
       <section class="section-heading"><div><p class="eyebrow">VISTA GENERAL</p><h2>Resumen del sistema</h2></div><span class="date-label" id="current-date"></span></section>

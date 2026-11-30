@@ -4,6 +4,28 @@ const { isLoyaltyEligible, getPreviousBusinessDays } = require('../services/prom
 
 const router = express.Router();
 
+router.post('/', async (req, res) => {
+  try {
+    const name = String(req.body.name || '').trim();
+    if (name.length < 2 || name.length > 120) {
+      return res.status(400).json({ success: false, message: 'El nombre debe tener entre 2 y 120 caracteres.' });
+    }
+
+    const [result] = await pool.query(
+      'INSERT INTO clientes (nombre) VALUES (?)',
+      [name]
+    );
+
+    res.status(201).json({
+      success: true,
+      customer: { id: result.insertId, name },
+      message: 'Cliente registrado correctamente.'
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'No fue posible registrar el cliente.' });
+  }
+});
+
 function validDate(value) {
   return /^\d{4}-\d{2}-\d{2}$/.test(value || '')
     && !Number.isNaN(new Date(`${value}T12:00:00Z`).getTime());

@@ -34,6 +34,7 @@ Las pruebas automatizadas verifican las reglas de promociones y fidelización.
 | GET | `/api/health` | Comprueba el servidor |
 | GET | `/api/db-health` | Comprueba la conexión a la base de datos |
 | POST | `/api/promotions/quote` | Calcula promociones y total de un pedido |
+| POST | `/api/customers` | Registra un cliente |
 | POST | `/api/customers/:id/visits` | Registra una visita del cliente |
 | GET | `/api/customers/:id/loyalty` | Consulta la elegibilidad de fidelización |
 
