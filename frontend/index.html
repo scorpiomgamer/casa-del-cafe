@@ -23,6 +23,30 @@
     <main class="main-content" id="inicio">
       <header class="topbar"><div><p class="eyebrow">GESTIÓN DE CAFETERÍA</p><h1>Buenos días</h1><p class="muted">Bienvenido al centro de operaciones de Casa del Café.</p></div><div class="user-chip"><span class="avatar">CC</span><span><strong>Administrador</strong><small>Casa del Café</small></span></div></header>
       <section class="welcome-card"><div><span class="pill">PANEL PRINCIPAL</span><h2>Un buen día comienza con un buen café.</h2><p>Administra pedidos, promociones e inventario desde un solo lugar.</p></div><div class="coffee-art" aria-hidden="true">☕</div></section>
+      <section class="panel promo-panel" id="promociones">
+        <div class="panel-heading"><div><p class="eyebrow">VENTAS Y PROMOCIONES</p><h3>Cotizador de pedidos</h3></div><span class="live-tag">Día 1</span></div>
+        <p class="muted">Agrega productos para calcular automáticamente las promociones disponibles.</p>
+        <form id="promo-item-form" class="promo-form">
+          <label>Producto<input id="promo-name" type="text" placeholder="Ej. Capuchino" required></label>
+          <label>Categoría<select id="promo-category"><option value="bebida">Bebida</option><option value="postre">Postre</option><option value="galleta">Galleta</option><option value="otro">Otro</option></select></label>
+          <label>Precio unitario<input id="promo-price" type="number" min="0" step="100" placeholder="8000" required></label>
+          <label>Cantidad<input id="promo-quantity" type="number" min="1" max="100" value="1" required></label>
+          <button type="submit">Agregar producto</button>
+        </form>
+        <div class="promo-cart">
+          <div class="panel-heading"><strong>Productos del pedido</strong><span id="promo-count" class="muted">0 productos</span></div>
+          <ul id="promo-items" class="promo-items"><li class="muted">Todavía no hay productos agregados.</li></ul>
+        </div>
+        <div class="promo-options">
+          <label>Día de la semana<select id="promo-day"><option value="0">Domingo</option><option value="1">Lunes</option><option value="2">Martes</option><option value="3">Miércoles</option><option value="4">Jueves</option><option value="5">Viernes</option><option value="6">Sábado</option></select></label>
+          <label>ID del cliente (opcional)<input id="promo-customer" type="number" min="1" placeholder="Ej. 12"></label>
+          <label>Descuento cumpleaños (%)<input id="promo-birthday" type="number" min="0" max="100" value="0"></label>
+          <label>Descuento empleado (%)<input id="promo-employee" type="number" min="0" max="100" value="0"></label>
+          <label>Hora feliz (%)<input id="promo-happy" type="number" min="0" max="100" value="0"></label>
+        </div>
+        <div class="promo-actions"><button type="button" id="promo-calculate">Calcular pedido</button><button type="button" class="secondary-button" id="promo-clear">Limpiar</button></div>
+        <div id="promo-result" class="promo-result" aria-live="polite">El resultado del pedido aparecerá aquí.</div>
+      </section>
       <section class="section-heading"><div><p class="eyebrow">VISTA GENERAL</p><h2>Resumen del sistema</h2></div><span class="date-label" id="current-date"></span></section>
       <section class="stats-grid">
         <article class="stat-card"><span class="stat-icon">▤</span><p>Pedidos de hoy</p><strong>--</strong><small>En preparación</small></article>
@@ -30,10 +54,11 @@
         <article class="stat-card"><span class="stat-icon">☕</span><p>Productos activos</p><strong>--</strong><small>En el menú</small></article>
         <article class="stat-card"><span class="stat-icon">▣</span><p>Alertas de inventario</p><strong>--</strong><small>Por revisar</small></article>
       </section>
-      <section class="bottom-grid"><article class="panel"><div class="panel-heading"><div><p class="eyebrow">OPERACIÓN</p><h3>Módulos del sistema</h3></div><span class="live-tag">En construcción</span></div><div class="module-list"><div><span class="module-icon">01</span><span><strong>Promociones y descuentos</strong><small>Reglas comerciales y fidelización</small></span><span class="module-state">Pendiente</span></div><div><span class="module-icon">02</span><span><strong>Pedidos y facturación</strong><small>Registro y cobro de consumos</small></span><span class="module-state">Pendiente</span></div><div><span class="module-icon">03</span><span><strong>Inventario</strong><small>Control de insumos y existencias</small></span><span class="module-state">Pendiente</span></div></div></article><article class="panel api-panel"><p class="eyebrow">ESTADO TÉCNICO</p><h3>Conexión del servidor</h3><div class="connection-indicator"><span class="status-dot" id="api-dot"></span><strong id="api-status">Comprobando...</strong></div><p class="muted" id="api-message">Consultando la API de Casa del Café.</p><button id="check-api" type="button">Comprobar conexión</button></article></section>
+      <section class="bottom-grid"><article class="panel"><div class="panel-heading"><div><p class="eyebrow">OPERACIÓN</p><h3>Módulos del sistema</h3></div><span class="live-tag">En construcción</span></div><div class="module-list"><div><span class="module-icon">01</span><span><strong>Promociones y descuentos</strong><small>Reglas comerciales y fidelización</small></span><span class="module-state">Pendiente</span></div><div><span class="module-icon">02</span><span><strong>Pedidos y facturación</strong><small>Registro y cobro de consumos</small></span><span class="module-state">Pendiente</span></div><div><span class="module-icon">03</span><span><strong>Inventario</strong><small>Control de insumos y existencias</small></span><span class="module-state">Pendiente</span></div></div></article><article class="panel api-panel"><p class="eyebrow">ESTADO TÉCNICO</p><h3>Conexiones del sistema</h3><div class="connection-indicator"><span class="status-dot" id="api-dot"></span><strong id="api-status">Servidor: comprobando...</strong></div><p class="muted" id="api-message">Consultando la API de Casa del Café.</p><div class="connection-indicator"><span class="status-dot" id="db-dot"></span><strong id="db-status">Base de datos: comprobando...</strong></div><p class="muted" id="db-message">Consultando MariaDB.</p><button id="check-api" type="button">Comprobar conexiones</button></article></section>
       <footer>Casa del Café <span>·</span> Sistema de gestión</footer>
     </main>
   </div>
   <script src="/js/app.js" defer></script>
+  <script src="/js/promotions.js" defer></script>
 </body>
 </html>
