@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sistema de gestion de la cafeteria Casa del Cafe">
+  <title>Casa del Café | Panel de gestión</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">☕</span><div><strong>Casa del Café</strong><small>Panel de gestión</small></div></div>
+      <nav aria-label="Navegación principal">
+        <a class="nav-link active" href="#inicio">▦ <span>Resumen</span></a>
+        <a class="nav-link" href="#pedidos">▤ <span>Pedidos</span></a>
+        <a class="nav-link" href="#productos">☕ <span>Productos</span></a>
+        <a class="nav-link" href="#inventario">▣ <span>Inventario</span></a>
+        <a class="nav-link" href="#reportes">▥ <span>Reportes</span></a>
+      </nav>
+      <div class="sidebar-footer"><span class="status-dot"></span> Sistema local</div>
+    </aside>
+    <main class="main-content" id="inicio">
+      <header class="topbar"><div><p class="eyebrow">GESTIÓN DE CAFETERÍA</p><h1>Buenos días</h1><p class="muted">Bienvenido al centro de operaciones de Casa del Café.</p></div><div class="user-chip"><span class="avatar">CC</span><span><strong>Administrador</strong><small>Casa del Café</small></span></div></header>
+      <section class="welcome-card"><div><span class="pill">PANEL PRINCIPAL</span><h2>Un buen día comienza con un buen café.</h2><p>Administra pedidos, promociones e inventario desde un solo lugar.</p></div><div class="coffee-art" aria-hidden="true">☕</div></section>
+      <section class="section-heading"><div><p class="eyebrow">VISTA GENERAL</p><h2>Resumen del sistema</h2></div><span class="date-label" id="current-date"></span></section>
+      <section class="stats-grid">
+        <article class="stat-card"><span class="stat-icon">▤</span><p>Pedidos de hoy</p><strong>--</strong><small>En preparación</small></article>
+        <article class="stat-card"><span class="stat-icon">$</span><p>Ventas del día</p><strong>--</strong><small>Ingresos registrados</small></article>
+        <article class="stat-card"><span class="stat-icon">☕</span><p>Productos activos</p><strong>--</strong><small>En el menú</small></article>
+        <article class="stat-card"><span class="stat-icon">▣</span><p>Alertas de inventario</p><strong>--</strong><small>Por revisar</small></article>
+      </section>
+      <section class="bottom-grid"><article class="panel"><div class="panel-heading"><div><p class="eyebrow">OPERACIÓN</p><h3>Módulos del sistema</h3></div><span class="live-tag">En construcción</span></div><div class="module-list"><div><span class="module-icon">01</span><span><strong>Promociones y descuentos</strong><small>Reglas comerciales y fidelización</small></span><span class="module-state">Pendiente</span></div><div><span class="module-icon">02</span><span><strong>Pedidos y facturación</strong><small>Registro y cobro de consumos</small></span><span class="module-state">Pendiente</span></div><div><span class="module-icon">03</span><span><strong>Inventario</strong><small>Control de insumos y existencias</small></span><span class="module-state">Pendiente</span></div></div></article><article class="panel api-panel"><p class="eyebrow">ESTADO TÉCNICO</p><h3>Conexión del servidor</h3><div class="connection-indicator"><span class="status-dot" id="api-dot"></span><strong id="api-status">Comprobando...</strong></div><p class="muted" id="api-message">Consultando la API de Casa del Café.</p><button id="check-api" type="button">Comprobar conexión</button></article></section>
+      <footer>Casa del Café <span>·</span> Sistema de gestión</footer>
+    </main>
+  </div>
+  <script src="/js/app.js" defer></script>
+</body>
+</html>
