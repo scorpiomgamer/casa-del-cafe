@@ -51,3 +51,12 @@ CREATE TABLE IF NOT EXISTS detalle_pedido (
   FOREIGN KEY (producto_id) REFERENCES productos(id),
   CONSTRAINT chk_detalle_cantidad CHECK (cantidad > 0)
 );
+
+CREATE TABLE IF NOT EXISTS visitas_cliente (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  cliente_id INT NOT NULL,
+  fecha_visita DATE NOT NULL,
+  creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT uq_cliente_fecha_visita UNIQUE (cliente_id, fecha_visita),
+  FOREIGN KEY (cliente_id) REFERENCES clientes(id)
+);
