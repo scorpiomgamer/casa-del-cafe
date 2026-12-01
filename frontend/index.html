@@ -16,6 +16,7 @@
         <a class="nav-link" href="#pedidos">▤ <span>Pedidos</span></a>
         <a class="nav-link" href="#productos">☕ <span>Productos</span></a>
         <a class="nav-link" href="#inventario">▣ <span>Inventario</span></a>
+        <a class="nav-link" href="#operaciones">⚙ <span>Operaciones</span></a>
         <a class="nav-link" href="#reportes">▥ <span>Reportes</span></a>
       </nav>
       <div class="sidebar-footer"><span class="status-dot"></span> Sistema local</div>
@@ -52,6 +53,101 @@
         <div class="promo-actions"><button type="button" id="promo-calculate">Calcular pedido</button><button type="button" class="secondary-button" id="promo-register-visit">Registrar visita de hoy</button><button type="button" class="secondary-button" id="promo-clear">Limpiar</button></div>
         <div id="promo-result" class="promo-result" aria-live="polite">El resultado del pedido aparecerá aquí.</div>
       </section>
+      <section class="operations-section" id="operaciones">
+        <div class="section-heading"><div><p class="eyebrow">OPERACIÓN DIARIA</p><h2>Herramientas del Día 2</h2></div><span class="date-label">Cuentas · Inventario · Pedidos · Caja · Auditoría</span></div>
+        <div class="operations-grid">
+          <article class="panel operation-card" id="cuentas">
+            <div class="panel-heading"><div><p class="eyebrow">REQUERIMIENTO 4</p><h3>Dividir cuenta</h3></div></div>
+            <p class="muted">La cuenta se reparte entre seis o más personas. Los pesos sobrantes se asignan sin perder valor.</p>
+            <form id="split-form" class="operation-form">
+              <label>Personas<input id="split-people" type="number" min="6" max="100" value="6" required></label>
+              <label>Valor del consumo compartido<input id="split-amount" type="number" min="0" step="0.01" value="10000" required></label>
+              <label>Consumo individual (opcional)<input id="split-individual" type="number" min="0" step="0.01" value="0"></label>
+              <label>Personas que comparten el consumo individual<input id="split-assigned" type="text" placeholder="Ej. 1,2"></label>
+              <button type="submit">Dividir cuenta</button>
+            </form>
+            <div id="split-result" class="operation-result" aria-live="polite">El reparto aparecerá aquí.</div>
+          </article>
+
+          <article class="panel operation-card" id="inventario">
+            <div class="panel-heading"><div><p class="eyebrow">REQUERIMIENTO 6</p><h3>Inventario y recetas</h3></div></div>
+            <p class="muted">Registra ingredientes, existencias y consumo por producto para estimar cuántos pedidos quedan.</p>
+            <form id="ingredient-form" class="operation-form compact-form">
+              <label>Ingrediente<input id="ingredient-name" required placeholder="Grano de café"></label>
+              <label>Unidad<input id="ingredient-unit" required placeholder="gramos, ml, unidades"></label>
+              <label>Stock inicial<input id="ingredient-stock" type="number" min="0" step="0.001" required></label>
+              <button type="submit">Registrar ingrediente</button>
+            </form>
+            <form id="recipe-form" class="operation-form compact-form">
+              <label>ID producto<input id="recipe-product" type="number" min="1" required></label>
+              <label>ID ingrediente<input id="recipe-ingredient" type="number" min="1" required></label>
+              <label>Cantidad por producto<input id="recipe-quantity" type="number" min="0.001" step="0.001" required></label>
+              <button type="submit">Guardar receta</button>
+            </form>
+            <button type="button" class="secondary-button" id="inventory-forecast">Calcular pedidos restantes</button>
+            <div id="inventory-result" class="operation-result" aria-live="polite">El pronóstico aparecerá aquí.</div>
+          </article>
+
+          <article class="panel operation-card" id="pedidos">
+            <div class="panel-heading"><div><p class="eyebrow">REQUERIMIENTO 7</p><h3>Cola de pedidos</h3></div></div>
+            <p class="muted">Los domicilios tienen prioridad inicial. La espera acumulada aumenta la prioridad de las mesas para evitar que queden olvidadas.</p>
+            <form id="order-form" class="operation-form">
+              <label>Tipo<select id="order-type"><option value="domicilio">Domicilio</option><option value="mesa">Mesa</option></select></label>
+              <label>Total del pedido<input id="order-total" type="number" min="0" value="0" required></label>
+              <label>ID empleado (opcional)<input id="order-employee" type="number" min="1"></label>
+              <label>ID cliente (opcional)<input id="order-customer" type="number" min="1"></label>
+              <button type="submit">Agregar pedido</button>
+            </form>
+            <button type="button" class="secondary-button" id="order-refresh">Actualizar prioridad</button>
+            <div id="order-result" class="operation-result" aria-live="polite">La cola aparecerá aquí.</div>
+          </article>
+
+          <article class="panel operation-card" id="caja">
+            <div class="panel-heading"><div><p class="eyebrow">REQUERIMIENTO 8</p><h3>Cálculo de cambio</h3></div></div>
+            <p class="muted">Indica el total, el dinero recibido y cuántos billetes o monedas de cada denominación hay en caja.</p>
+            <form id="change-form" class="operation-form">
+              <label>Total a pagar<input id="change-total" type="number" min="0" required value="12500"></label>
+              <label>Dinero recibido<input id="change-received" type="number" min="0" required value="20000"></label>
+              <div class="denomination-grid">
+                <label>$50.000<input type="number" min="0" value="0" data-denomination="50000"></label>
+                <label>$20.000<input type="number" min="0" value="0" data-denomination="20000"></label>
+                <label>$10.000<input type="number" min="0" value="0" data-denomination="10000"></label>
+                <label>$5.000<input type="number" min="0" value="0" data-denomination="5000"></label>
+                <label>$2.000<input type="number" min="0" value="3" data-denomination="2000"></label>
+                <label>$1.000<input type="number" min="0" value="2" data-denomination="1000"></label>
+                <label>$500<input type="number" min="0" value="5" data-denomination="500"></label>
+                <label>$100<input type="number" min="0" value="10" data-denomination="100"></label>
+              </div>
+              <button type="submit">Calcular cambio</button>
+            </form>
+            <div id="change-result" class="operation-result" aria-live="polite">El cambio aparecerá aquí.</div>
+          </article>
+
+          <article class="panel operation-card" id="auditoria">
+            <div class="panel-heading"><div><p class="eyebrow">REQUERIMIENTO 10</p><h3>Facturas y anulaciones</h3></div></div>
+            <p class="muted">Registra facturas, pagos y anulaciones. Se generan alertas por más de tres anulaciones en una hora o por anular una factura pagada en efectivo.</p>
+            <form id="invoice-form" class="operation-form">
+              <label>ID empleado<input id="invoice-employee" type="number" min="1" required></label>
+              <label>Total factura<input id="invoice-total" type="number" min="0" required></label>
+              <label>ID pedido (opcional)<input id="invoice-order" type="number" min="1"></label>
+              <button type="submit">Emitir factura</button>
+            </form>
+            <form id="invoice-pay-form" class="operation-form compact-form">
+              <label>ID factura<input id="pay-invoice-id" type="number" min="1" required></label>
+              <label>Medio<select id="pay-method"><option value="efectivo">Efectivo</option><option value="tarjeta">Tarjeta</option><option value="transferencia">Transferencia</option></select></label>
+              <button type="submit">Registrar pago</button>
+            </form>
+            <form id="invoice-void-form" class="operation-form compact-form">
+              <label>ID factura a anular<input id="void-invoice-id" type="number" min="1" required></label>
+              <label>ID empleado que anula<input id="void-employee" type="number" min="1" required></label>
+              <label>Motivo<input id="void-reason" type="text" placeholder="Motivo de anulación"></label>
+              <button type="submit">Anular factura</button>
+            </form>
+            <button type="button" class="secondary-button" id="invoice-alerts">Consultar alertas</button>
+            <div id="invoice-result" class="operation-result" aria-live="polite">Los movimientos y alertas aparecerán aquí.</div>
+          </article>
+        </div>
+      </section>
       <section class="section-heading"><div><p class="eyebrow">VISTA GENERAL</p><h2>Resumen del sistema</h2></div><span class="date-label" id="current-date"></span></section>
       <section class="stats-grid">
         <article class="stat-card"><span class="stat-icon">▤</span><p>Pedidos de hoy</p><strong>--</strong><small>En preparación</small></article>
@@ -65,5 +161,6 @@
   </div>
   <script src="/js/app.js" defer></script>
   <script src="/js/promotions.js" defer></script>
+  <script src="/js/operations.js" defer></script>
 </body>
 </html>

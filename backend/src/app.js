@@ -6,6 +6,7 @@ const path = require('path');
 const pool = require('./config/database');
 const promotionsRoutes = require('./routes/promotions.routes');
 const customersRoutes = require('./routes/customers.routes');
+const operationsRoutes = require('./routes/operations.routes');
 
 const app = express();
 
@@ -41,6 +42,7 @@ app.get('/api/db-health', async (req, res) => {
 
 app.use('/api/promotions', promotionsRoutes);
 app.use('/api/customers', customersRoutes);
+app.use('/api', operationsRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ success: false, message: 'Ruta no encontrada' });
