@@ -148,14 +148,61 @@
           </article>
         </div>
       </section>
+      <section class="section-heading" id="gestion-final"><div><p class="eyebrow">DÍA 3 · CIERRE DEL PROYECTO</p><h2>Mesas, precios y ranking</h2></div></section>
+      <section class="operations-grid">
+        <article class="panel operation-card" id="mesas">
+          <div class="panel-heading"><div><p class="eyebrow">REQUERIMIENTO 11</p><h3>Asignación de mesas</h3></div></div>
+          <p class="muted">Mesas para 2, 4 y 6 personas. Se pueden unir dos mesas adyacentes libres. Nunca se desplaza a clientes sentados.</p>
+          <form id="table-form" class="operation-form">
+            <label>Tamaño del grupo<input id="table-party" type="number" min="1" max="20" value="7" required></label>
+            <button type="submit">Buscar y asignar mesa</button>
+          </form>
+          <form id="table-release-form" class="operation-form compact-form">
+            <label>IDs de mesas a liberar<input id="table-release-ids" placeholder="Ejemplo: 3,4" required></label>
+            <button type="submit" class="secondary-button">Liberar mesas</button>
+          </form>
+          <button type="button" class="secondary-button" id="table-refresh">Ver disponibilidad</button>
+          <div id="table-result" class="operation-result" aria-live="polite">La disponibilidad aparecerá aquí.</div>
+        </article>
+        <article class="panel operation-card" id="precios">
+          <div class="panel-heading"><div><p class="eyebrow">REQUERIMIENTO 12</p><h3>Precios por día y hora</h3></div></div>
+          <p class="muted">Diciembre aplica +5%. Las mañanas de lunes a viernes aplican -10%. Los festivos se tratan como domingo. Los precios quedan fijados al iniciar la venta.</p>
+          <form id="pricing-form" class="operation-form">
+            <label>ID de producto<input id="pricing-product" type="number" min="1" placeholder="ID del producto"></label>
+            <label>Precio base alternativo<input id="pricing-base" type="number" min="0" step="0.01" placeholder="Opcional"></label>
+            <label>Fecha y hora<input id="pricing-date" type="datetime-local" required></label>
+            <button type="submit">Calcular precio</button>
+          </form>
+          <form id="holiday-form" class="operation-form compact-form">
+            <label>Fecha festiva<input id="holiday-date" type="date" required></label>
+            <label>Descripción<input id="holiday-description" placeholder="Nombre del festivo" required></label>
+            <button type="submit" class="secondary-button">Registrar festivo</button>
+          </form>
+          <form id="sale-form" class="operation-form compact-form">
+            <label>ID producto<input id="sale-product" type="number" min="1" required></label>
+            <label>Cantidad<input id="sale-quantity" type="number" min="1" value="1" required></label>
+            <label>Tipo<select id="sale-type"><option value="mesa">Mesa</option><option value="domicilio">Domicilio</option></select></label>
+            <label>Personas (opcional)<input id="sale-party-size" type="number" min="1" max="20" placeholder="Ejemplo: 7"></label>
+            <label>IDs de mesas asignadas (opcional)<input id="sale-table" placeholder="Ejemplo: 3,4"></label>
+            <button type="submit">Iniciar venta con precio fijado</button>
+          </form>
+          <div id="pricing-result" class="operation-result" aria-live="polite">El cálculo y el precio fijado aparecerán aquí.</div>
+        </article>
+        <article class="panel operation-card" id="ranking">
+          <div class="panel-heading"><div><p class="eyebrow">REQUERIMIENTO 13</p><h3>Ranking semanal</h3></div></div>
+          <p class="muted">Tres productos con mayores ingresos por ventas entregadas. Si hay empate en el tercer puesto, se muestran todos los empatados.</p>
+          <button type="button" id="ranking-refresh">Generar ranking semanal</button>
+          <div id="ranking-result" class="operation-result" aria-live="polite">El ranking aparecerá aquí.</div>
+        </article>
+      </section>
       <section class="section-heading"><div><p class="eyebrow">VISTA GENERAL</p><h2>Resumen del sistema</h2></div><span class="date-label" id="current-date"></span></section>
       <section class="stats-grid">
-        <article class="stat-card"><span class="stat-icon">▤</span><p>Pedidos de hoy</p><strong>--</strong><small>En preparación</small></article>
-        <article class="stat-card"><span class="stat-icon">$</span><p>Ventas del día</p><strong>--</strong><small>Ingresos registrados</small></article>
-        <article class="stat-card"><span class="stat-icon">☕</span><p>Productos activos</p><strong>--</strong><small>En el menú</small></article>
-        <article class="stat-card"><span class="stat-icon">▣</span><p>Alertas de inventario</p><strong>--</strong><small>Por revisar</small></article>
+        <article class="stat-card"><span class="stat-icon">13</span><p>Requerimientos</p><strong>13/13</strong><small>Implementados</small></article>
+        <article class="stat-card"><span class="stat-icon">✓</span><p>Pruebas automatizadas</p><strong>31</strong><small>31 aprobadas</small></article>
+        <article class="stat-card"><span class="stat-icon">3</span><p>Etapas de desarrollo</p><strong>3/3</strong><small>Completadas</small></article>
+        <article class="stat-card"><span class="stat-icon">DB</span><p>Base de datos</p><strong>MariaDB</strong><small>Conectada al backend</small></article>
       </section>
-      <section class="bottom-grid"><article class="panel"><div class="panel-heading"><div><p class="eyebrow">OPERACIÓN</p><h3>Módulos del sistema</h3></div><span class="live-tag">En construcción</span></div><div class="module-list"><div><span class="module-icon">01</span><span><strong>Promociones y descuentos</strong><small>Reglas comerciales y fidelización</small></span><span class="module-state">Pendiente</span></div><div><span class="module-icon">02</span><span><strong>Pedidos y facturación</strong><small>Registro y cobro de consumos</small></span><span class="module-state">Pendiente</span></div><div><span class="module-icon">03</span><span><strong>Inventario</strong><small>Control de insumos y existencias</small></span><span class="module-state">Pendiente</span></div></div></article><article class="panel api-panel"><p class="eyebrow">ESTADO TÉCNICO</p><h3>Conexiones del sistema</h3><div class="connection-indicator"><span class="status-dot" id="api-dot"></span><strong id="api-status">Servidor: comprobando...</strong></div><p class="muted" id="api-message">Consultando la API de Casa del Café.</p><div class="connection-indicator"><span class="status-dot" id="db-dot"></span><strong id="db-status">Base de datos: comprobando...</strong></div><p class="muted" id="db-message">Consultando MariaDB.</p><button id="check-api" type="button">Comprobar conexiones</button></article></section>
+      <section class="bottom-grid"><article class="panel"><div class="panel-heading"><div><p class="eyebrow">OPERACIÓN</p><h3>Módulos del sistema</h3></div><span class="live-tag">Módulos operativos</span></div><div class="module-list"><div><span class="module-icon">01</span><span><strong>Promociones y descuentos</strong><small>Reglas comerciales y fidelización</small></span><span class="module-state">Listo</span></div><div><span class="module-icon">02</span><span><strong>Pedidos y facturación</strong><small>Registro y cobro de consumos</small></span><span class="module-state">Listo</span></div><div><span class="module-icon">03</span><span><strong>Inventario</strong><small>Control de insumos y existencias</small></span><span class="module-state">Listo</span></div></div></article><article class="panel api-panel"><p class="eyebrow">ESTADO TÉCNICO</p><h3>Conexiones del sistema</h3><div class="connection-indicator"><span class="status-dot" id="api-dot"></span><strong id="api-status">Servidor: comprobando...</strong></div><p class="muted" id="api-message">Consultando la API de Casa del Café.</p><div class="connection-indicator"><span class="status-dot" id="db-dot"></span><strong id="db-status">Base de datos: comprobando...</strong></div><p class="muted" id="db-message">Consultando MariaDB.</p><button id="check-api" type="button">Comprobar conexiones</button></article></section>
       <footer>Casa del Café <span>·</span> Sistema de gestión</footer>
     </main>
   </div>

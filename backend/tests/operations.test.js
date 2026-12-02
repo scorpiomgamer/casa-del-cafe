@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { splitBill, forecastInventory, prioritizeOrders, calculateChange } = require('../src/services/operations');
+const { splitBill, forecastInventory, prioritizeOrders, calculateChange, calculateDayPrice, chooseTables, weeklyTopProducts } = require('../src/services/operations');
 
 test('divide una cuenta compartida entre seis y conserva exactamente el total', () => {
   const result = splitBill({
@@ -102,4 +102,52 @@ test('maneja cantidades decimales de recetas sin perder pedidos por precisión f
     [{ productId: 8, product: 'Bebida', ingredients: [{ ingredientId: 1, quantity: 0.1 }] }]
   );
   assert.equal(result.products[0].remainingOrders, 3);
+});
+
+test('combina el ajuste de diciembre y la mañana entre semana', () => {
+  const date = new Date(2026, 11, 2, 9, 0, 0);
+  const result = calculateDayPrice(10000, date, false);
+  assert.equal(result.finalPrice, 9450);
+  assert.equal(result.factors.length, 2);
+});
+
+test('un festivo evita el descuento de mañana entre semana', () => {
+  const date = new Date(2026, 11, 2, 9, 0, 0);
+  const result = calculateDayPrice(10000, date, true);
+  assert.equal(result.finalPrice, 10500);
+  assert.equal(result.factors.some(factor => factor.includes('-10%')), false);
+});
+
+test('asigna a un grupo de siete dos mesas adyacentes libres sin usar mesas ocupadas', () => {
+  const tables = [
+    { id: 1, numero: 1, capacidad: 2, ocupada: 1 },
+    { id: 2, numero: 2, capacidad: 4, ocupada: 0 },
+    { id: 3, numero: 3, capacidad: 6, ocupada: 0 }
+  ];
+  const result = chooseTables(tables, [
+    { mesa_id: 1, mesa_adyacente_id: 2 },
+    { mesa_id: 2, mesa_adyacente_id: 3 }
+  ], 7);
+  assert.deepEqual(result.tableIds, [2, 3]);
+  assert.equal(result.capacity, 10);
+});
+
+test('rechaza asignar mesas cuando solo hay mesas ocupadas o insuficientes', () => {
+  const result = chooseTables(
+    [{ id: 1, numero: 1, capacidad: 6, ocupada: 1 }],
+    [],
+    7
+  );
+  assert.equal(result, null);
+});
+
+test('incluye todos los productos empatados en el tercer puesto', () => {
+  const result = weeklyTopProducts([
+    { product: 'A', revenue: 100 },
+    { product: 'B', revenue: 90 },
+    { product: 'C', revenue: 80 },
+    { product: 'D', revenue: 80 },
+    { product: 'E', revenue: 70 }
+  ]);
+  assert.deepEqual(result.map(item => item.product), ['A', 'B', 'C', 'D']);
 });

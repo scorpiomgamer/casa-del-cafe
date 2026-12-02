@@ -219,3 +219,123 @@ document.getElementById('invoice-alerts')?.addEventListener('click', async () =>
 });
 
 refreshOrderQueue();
+
+
+function localDateTimeValue(date = new Date()) {
+  const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0, 19);
+}
+
+const pricingDateInput = document.getElementById('pricing-date');
+if (pricingDateInput) pricingDateInput.value = localDateTimeValue().slice(0, 16);
+
+async function refreshTables() {
+  try {
+    const data = await apiRequest('/api/tables');
+    showResult('table-result', 'Disponibilidad de mesas:', data.tables.map(table =>
+      `Mesa ${table.numero} · ${table.capacidad} puestos · ${table.ocupada ? 'Ocupada' : 'Libre'} · ID ${table.id}`));
+  } catch (error) { showResult('table-result', error.message); }
+}
+
+document.getElementById('table-form')?.addEventListener('submit', async event => {
+  event.preventDefault();
+  try {
+    const data = await apiRequest('/api/tables/assign', {
+      method: 'POST',
+      body: JSON.stringify({ partySize: Number(document.getElementById('table-party').value) })
+    });
+    const assignment = data.assignment;
+    showResult('table-result',
+      `Asignación confirmada: mesa(s) ${assignment.tableNumbers.join(' + ')} · capacidad total ${assignment.capacity}.`,
+      [`IDs internos: ${assignment.tableIds.join(', ')}`, data.message]);
+    refreshTables();
+  } catch (error) { showResult('table-result', error.message); }
+});
+
+document.getElementById('table-release-form')?.addEventListener('submit', async event => {
+  event.preventDefault();
+  try {
+    const tableIds = document.getElementById('table-release-ids').value.split(',').map(value => Number(value.trim()));
+    const data = await apiRequest('/api/tables/release', {
+      method: 'POST', body: JSON.stringify({ tableIds })
+    });
+    showResult('table-result', `Mesas liberadas: ${data.released}.`);
+    event.target.reset();
+    refreshTables();
+  } catch (error) { showResult('table-result', error.message); }
+});
+
+document.getElementById('table-refresh')?.addEventListener('click', refreshTables);
+
+document.getElementById('pricing-form')?.addEventListener('submit', async event => {
+  event.preventDefault();
+  try {
+    const productValue = document.getElementById('pricing-product').value;
+    const baseValue = document.getElementById('pricing-base').value;
+    const dateTime = document.getElementById('pricing-date').value;
+    const body = { dateTime };
+    if (productValue) body.productId = Number(productValue);
+    else if (baseValue !== '') body.basePrice = Number(baseValue);
+    const data = await apiRequest('/api/pricing/quote', {
+      method: 'POST', body: JSON.stringify(body)
+    });
+    const pricing = data.pricing;
+    showResult('pricing-result',
+      `${data.product || 'Precio consultado'}: ${copPrecise.format(pricing.finalPrice)} (base ${copPrecise.format(pricing.basePrice)}).`,
+      pricing.factors.length ? pricing.factors : ['No aplica ajuste especial.']);
+  } catch (error) { showResult('pricing-result', error.message); }
+});
+
+document.getElementById('holiday-form')?.addEventListener('submit', async event => {
+  event.preventDefault();
+  try {
+    const data = await apiRequest('/api/holidays', {
+      method: 'POST',
+      body: JSON.stringify({
+        date: document.getElementById('holiday-date').value,
+        description: document.getElementById('holiday-description').value
+      })
+    });
+    showResult('pricing-result', data.message);
+    event.target.reset();
+  } catch (error) { showResult('pricing-result', error.message); }
+});
+
+document.getElementById('sale-form')?.addEventListener('submit', async event => {
+  event.preventDefault();
+  try {
+    const tableValue = document.getElementById('sale-table').value;
+    const body = {
+      type: document.getElementById('sale-type').value,
+      dateTime: localDateTimeValue(),
+      items: [{
+        productId: Number(document.getElementById('sale-product').value),
+        quantity: Number(document.getElementById('sale-quantity').value)
+      }]
+    };
+    const partySize = document.getElementById('sale-party-size').value;
+    if (partySize) body.partySize = Number(partySize);
+    if (tableValue.trim()) body.tableIds = tableValue.split(',').map(value => Number(value.trim()));
+    const data = await apiRequest('/api/orders/sale', {
+      method: 'POST', body: JSON.stringify(body)
+    });
+    showResult('pricing-result',
+      `Pedido #${data.orderId} creado. Total fijado: ${copPrecise.format(data.total)}.`,
+      [`Precio guardado al iniciar: ${data.pricesFixedAt}`, 'El inventario se descontará una sola vez al marcar el pedido como entregado.']);
+    event.target.reset();
+    refreshOrderQueue();
+  } catch (error) { showResult('pricing-result', error.message); }
+});
+
+document.getElementById('ranking-refresh')?.addEventListener('click', async () => {
+  try {
+    const data = await apiRequest('/api/reports/weekly-ranking');
+    const details = data.ranking.map((item, index) =>
+      `${index + 1}. ${item.product} · ${copPrecise.format(item.revenue)} · ${item.units} unidades`);
+    showResult('ranking-result',
+      data.ranking.length ? `Ranking por ingresos · desde ${data.period.from}.` : 'Aún no hay ventas entregadas para el periodo.',
+      details);
+  } catch (error) { showResult('ranking-result', error.message); }
+});
+
+refreshTables();
